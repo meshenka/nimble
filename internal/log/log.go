@@ -73,7 +73,7 @@ func (w *writer) Write(p []byte) (n int, err error) {
 func HTTPMiddleware() func(http.Handler) http.Handler {
 	return func(h http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			rid := r.Header.Get("X-Correlation-Id")
+			rid := r.Header.Get("X-Correlation-ID")
 			if rid == "" {
 				rid = uuid.Must(uuid.NewV7()).String()
 			}
